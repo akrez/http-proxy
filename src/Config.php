@@ -89,9 +89,10 @@ class Config
     protected function sanitizeConfig(string $configString): array
     {
         $configs = explode('_', strtolower($configString));
+        $method = $this->findInArray($configs, ['get', 'post', 'head', 'put', 'delete', 'options', 'trace', 'connect', 'patch']);
 
         return [
-            'method' => $this->findInArray($configs, ['get', 'post', 'head', 'put', 'delete', 'options', 'trace', 'connect', 'patch']),
+            'method' => ($method ? strtoupper($method) : $method),
             'scheme' => $this->findInArray($configs, ['https', 'http']),
             'debug' => $this->findInArray($configs, ['debug']) === 'debug',
             'base64' => $this->findInArray($configs, ['base64']) === 'base64',
