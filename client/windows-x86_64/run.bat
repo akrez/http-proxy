@@ -154,7 +154,7 @@ if not exist "%CONFIG_PATH%" (
     exit /b 1
 )
 
-echo [STEP 4/4] config.json          ... FOUND [OK]
+echo [STEP 4/4] config.json         ... FOUND [OK]
 echo.
 echo ============================================================
 echo   All checks passed! Starting proxy on port 8080...
